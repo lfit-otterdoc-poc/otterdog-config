@@ -47,6 +47,7 @@ local lfBaseRuleset = upstream.newOrgRuleset('LF Base Protections') {
   allows_creations: true,
   allows_deletions: false,
   allows_force_pushes: false,
+  requires_commit_signatures: true,
 
   // Changes land through a pull request.
   required_pull_request: upstream.newPullRequest() {

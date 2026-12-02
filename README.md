@@ -23,6 +23,10 @@ its own settings in a `.otterdog` repo inside that organization.
 
 <!-- markdownlint-enable MD013 -->
 
+The LF base ruleset requires both verified commit signatures and the
+DCO sign-off check on default branches. Template changes take effect
+when an organization adopts the new version and applies it.
+
 ## Adding an organization
 
 1. Create a `.otterdog` repo in the organization with
