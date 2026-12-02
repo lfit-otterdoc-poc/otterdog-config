@@ -18,6 +18,7 @@ its own settings in a `.otterdog` repo inside that organization.
 | Path | Purpose |
 | --- | --- |
 | `otterdog.jsonnet` | Entry point. The list of managed organizations, the defaults template to use, and how the CLI finds credentials. |
+| `webapp-config.json` | Generated copy of the entry point for the webapp. Do not edit by hand. |
 | `templates/lf-defaults.libsonnet` | LF-wide defaults every organization file builds on. |
 | `templates/otterdog-*.libsonnet` | Upstream Otterdog defaults, copied unchanged (EPL-2.0). |
 
@@ -29,6 +30,27 @@ its own settings in a `.otterdog` repo inside that organization.
    `otterdog/<github-id>.jsonnet`.
 2. Install the Otterdog GitHub App on the organization.
 3. Add the organization to `organizations` in `otterdog.jsonnet` here.
+4. Regenerate the webapp config and include it in the same PR.
+
+## Updating the webapp config
+
+The pinned webapp (1.6.1) downloads its configuration to a file without
+an extension and reads it as JSON. Keep editing `otterdog.jsonnet`, then
+render it from this directory:
+
+```bash
+jsonnet -o webapp-config.json otterdog.jsonnet
+```
+
+To check that the copy is current without changing it:
+
+```bash
+jsonnet otterdog.jsonnet | diff -u webapp-config.json -
+```
+
+The deployment reads `webapp-config.json` from `main`. Merge the generated
+file before deploying the webapp values that reference it. This filename
+keeps the CLI using `otterdog.jsonnet` as its editable entry point.
 
 ## Using the CLI
 
