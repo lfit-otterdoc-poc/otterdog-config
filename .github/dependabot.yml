@@ -15,4 +15,10 @@ updates:
     # This is required to satisfy the zizmor workflow auditing tool.
     cooldown:
       default-days: 7
+      # LF Release Engineering's actions and reusable workflows skip the
+      # cooldown, as in actions-template: the team reviews those
+      # releases itself, and their fixes need to reach callers without
+      # a week's delay.
+      exclude:
+        - "lfreleng-actions/*"
     open-pull-requests-limit: 15
