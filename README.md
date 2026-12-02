@@ -48,6 +48,11 @@ To check that the copy is current without changing it:
 jsonnet otterdog.jsonnet | diff -u webapp-config.json -
 ```
 
+The `webapp-config-current` pre-commit hook runs the same check on every
+commit and on every pull request through pre-commit.ci. When the copy is
+stale, the hook fails, regenerates the file, and prints the difference.
+Review it, stage the file, and commit again.
+
 The deployment reads `webapp-config.json` from `main`. Merge the generated
 file before deploying the webapp values that reference it. This filename
 keeps the CLI using `otterdog.jsonnet` as its editable entry point.
