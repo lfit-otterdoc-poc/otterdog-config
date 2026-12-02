@@ -96,7 +96,7 @@ repos:
 
   # Actively maintained fork of rhysd/actionlint; see actions-template.
   - repo: https://github.com/kjanat/actionlint
-    rev: 1a9278318c43b72cdf644214128fb0786d210147  # frozen: v1.17
+    rev: 31ecd61e72413d638cd1a0d9b7b2fc62ba02086c  # frozen: v1.17.1
     hooks:
       - id: actionlint-shellcheck
 
