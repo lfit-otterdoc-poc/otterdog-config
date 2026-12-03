@@ -3,6 +3,11 @@
 
 version = 1
 
+[[annotations]]
+path = "webapp-config.json"
+SPDX-FileCopyrightText = "2026 The Linux Foundation"
+SPDX-License-Identifier = "Apache-2.0"
+
 # The two upstream Otterdog template files are copied unchanged from
 # https://github.com/eclipse-csi/otterdog (tag v1.4.0) and keep their
 # Eclipse licence. lf-defaults.libsonnet in the same folder is ours and

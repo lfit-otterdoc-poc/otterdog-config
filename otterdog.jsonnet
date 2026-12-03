@@ -9,7 +9,8 @@
 //   - the webapp does the same on pull requests to this repo, and applies
 //     the change when the PR merges
 //
-// This file is the entry point. Both the CLI and the webapp read it.
+// The CLI reads this entry point. The webapp reads its generated JSON
+// copy, webapp-config.json. Regenerate it after changes (see README).
 // It configures:
 //   - the default template that org settings build on
 //   - the folder that holds one settings file per organization
