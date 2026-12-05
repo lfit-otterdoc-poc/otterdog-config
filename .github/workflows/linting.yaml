@@ -1,0 +1,33 @@
+---
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2026 The Linux Foundation
+
+# Runs the pre-commit hooks that pre-commit.ci cannot. Its sandbox blocks
+# network access, so .pre-commit-config.yaml lists gha-workflow-linter and
+# aislop under ci.skip, and nothing else runs them on a pull request.
+#
+# ci_skipped selects exactly those hooks. pre-commit.ci still runs the
+# rest, so no hook runs twice.
+name: "Linting 🧹"
+
+# yamllint disable-line rule:truthy
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: ["main"]
+
+concurrency:
+  group: "linting-${{ github.ref }}"
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  linting:
+    name: "Linting"
+    # yamllint disable-line rule:line-length
+    uses: lfreleng-actions/generic-workflows/.github/workflows/linting.yaml@7b5720020b61b6aead324badce794089cc2ae208  # v0.8.2
+    permissions:
+      contents: read
+    with:
+      ci_skipped: true
