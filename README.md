@@ -19,7 +19,7 @@ its own settings in a `.otterdog` repo inside that organization.
 | --- | --- |
 | `otterdog.jsonnet` | Entry point. The list of managed organizations, the defaults template to use, and how the CLI finds credentials. |
 | `webapp-config.json` | Generated copy of the entry point for the webapp. Do not edit by hand. |
-| `templates/lf-defaults.libsonnet` | LF-wide defaults every organization file builds on. |
+| `templates/lf-defaults.libsonnet` | LF-wide defaults every organization file builds on. It wires together the `templates/lf-*.libsonnet` topic files: organization settings, repository defaults, the base ruleset and the Actions limits. |
 | `templates/otterdog-*.libsonnet` | Upstream Otterdog defaults, copied unchanged (EPL-2.0). |
 
 <!-- markdownlint-enable MD013 -->
