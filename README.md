@@ -61,6 +61,15 @@ The deployment reads `webapp-config.json` from `main`. Merge the generated
 file before deploying the webapp values that reference it. This filename
 keeps the CLI using `otterdog.jsonnet` as its editable entry point.
 
+## Checks on pull requests
+
+- **pre-commit.ci** runs the hooks in `.pre-commit-config.yaml`. They include
+  `webapp-config-current` and `templates-render`, which fails when
+  `templates/lf-defaults.libsonnet` does not render.
+- **Linting** (`.github/workflows/linting.yaml`) runs the hooks pre-commit.ci
+  cannot, those listed under `ci.skip`: `gha-workflow-linter` and `aislop`.
+- **DCO** checks the sign-off on every commit.
+
 ## Using the CLI
 
 ```bash

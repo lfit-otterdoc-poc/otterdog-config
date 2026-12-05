@@ -52,6 +52,13 @@ repos:
         additional_dependencies: ["jsonnet==0.22.0"]
         pass_filenames: false
         always_run: true
+      - id: templates-render
+        name: LF defaults template renders
+        language: python
+        entry: python scripts/check-templates.py
+        additional_dependencies: ["jsonnet==0.22.0"]
+        pass_filenames: false
+        always_run: true
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
