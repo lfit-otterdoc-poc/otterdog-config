@@ -136,7 +136,7 @@ repos:
 
   # Actively maintained fork of rhysd/actionlint; see actions-template.
   - repo: https://github.com/kjanat/actionlint
-    rev: 31ecd61e72413d638cd1a0d9b7b2fc62ba02086c  # frozen: v1.17.1
+    rev: 1a9278318c43b72cdf644214128fb0786d210147  # frozen: v1.17
     hooks:
       - id: actionlint-shellcheck
 
@@ -146,7 +146,7 @@ repos:
       - id: codespell
 
   - repo: https://github.com/lfreleng-actions/gha-workflow-linter
-    rev: 80d9774094fc2ea3ae6bbb5bdf9dea7f40e8ff37  # frozen: v1.13.0
+    rev: 7e957200ffde5a46f6f8d2a8b94ac04064586617  # frozen: v1.14.0
     hooks:
       - id: gha-workflow-linter
 
