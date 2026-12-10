@@ -28,6 +28,22 @@ The LF base ruleset requires both verified commit signatures and the
 DCO sign-off check on default branches. Template changes take effect
 when an organization adopts the new version and applies it.
 
+## Handling legacy repository descriptions
+
+The pinned Otterdog v1.4.0 template rejects repository descriptions over
+350 characters, including descriptions that already exist unchanged on
+GitHub. `fetch-config` generates the local `orgs/` directory and fills it
+with vendored template files; Git ignores it. Do not patch that snapshot or
+edit imported FDio configuration to work around this validation failure.
+
+Keep an existing description unchanged unless its repository owner approves
+the exact shorter replacement. After approval, make that intentional change
+in the organization's `.otterdog` source configuration. Never truncate
+descriptions automatically or apply a shortening without separate approval.
+The validation fix belongs in Otterdog's authoritative source or a later
+pinned release: unchanged over-limit live descriptions should warn, while
+new or changed over-limit values should remain errors.
+
 ## Adding an organization
 
 1. Create a `.otterdog` repo in the organization with
